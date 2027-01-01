@@ -5,36 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formulário de entrada — Comunidade para Mães Atípicas · Clínica Maestria</title>
 <style>
-  :root{--ink:#2B2B2B;--muted:#5f6d58;--paper:#F7F4EF;--line:#ddd8c6;--verde:#3F5E3F;--verde-escuro:#2c442c;--claro-bg:#e9f1df;--erro:#b03a2e}
+  :root{--ink:#2B2B2B;--muted:#5f6d58;--paper:#F7F4EF;--line:#ddd8c6;--verde:#3F5E3F;--verde-escuro:#2c442c;--claro-bg:#e9f1df}
   *{box-sizing:border-box}
   html,body{overflow-x:clip}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:'Nunito',"Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.6}
-  .wrap{max-width:680px;margin:0 auto;padding:0 22px 60px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px 60px}
   header{padding:44px 0 6px;text-align:center}
   .kicker{font-size:.8em;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);font-weight:700;margin:0 0 10px}
-  h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:2.1em;margin:0 0 10px}
-  .lede{color:var(--muted);max-width:520px;margin:0 auto}
-  form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:26px}
-  label{display:block;font-weight:700;margin:20px 0 6px}
-  label:first-child{margin-top:0}
-  .hint{color:var(--muted);font-weight:400;font-size:.92em;display:block;margin-top:2px}
-  input[type=text],input[type=tel],input[type=number],textarea{width:100%;font-family:inherit;font-size:1em;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fdfcf8;color:var(--ink)}
-  textarea{min-height:96px;resize:vertical}
-  input:focus,textarea:focus{outline:3px solid var(--claro-bg);border-color:var(--verde)}
-  .opcoes{display:grid;gap:10px;margin-top:4px}
-  .opcao{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;background:#fdfcf8}
-  .opcao input{width:22px;height:22px;margin-top:3px;accent-color:var(--verde);flex:0 0 auto}
-  .consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:.95em}
-  .consent input{width:22px;height:22px;margin-top:3px;accent-color:var(--verde);flex:0 0 auto}
-  .erro-txt{color:var(--erro);font-size:.92em;display:none;margin-top:6px}
-  .btn{display:block;width:100%;margin-top:26px;background:var(--verde);color:#fff;border:none;border-radius:999px;padding:16px 28px;font-size:1.08em;font-family:inherit;font-weight:700;cursor:pointer;min-height:56px;transition:background .18s,transform .18s}
-  .btn:hover{background:var(--verde-escuro);transform:translateY(-1px)}
-  .btn:focus-visible{outline:3px solid var(--claro-bg);outline-offset:2px}
-  .btn.wa{background:#1faa55}.btn.wa:hover{background:#178a44}
-  #resultado{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px;margin-top:26px;text-align:center}
-  #resultado h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.7em;margin:0 0 10px;color:var(--verde)}
-  #resultado p{color:var(--muted)}
-  .protocolo{font-weight:700;color:var(--verde)}
+  h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:2.15em;margin:0 0 10px}
+  .lede{color:var(--muted);max-width:540px;margin:0 auto}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:26px;box-shadow:0 12px 34px rgba(44,68,44,.10)}
+  .card iframe{display:block;width:100%;height:1250px;border:0}
+  .aviso{padding:44px 28px;text-align:center;color:var(--muted)}
+  .aviso strong{color:var(--verde);display:block;font-size:1.1em;margin-bottom:8px}
+  .fallback{background:var(--claro-bg);border-radius:14px;padding:22px 24px;margin-top:20px;text-align:center}
+  .btn{display:inline-block;margin-top:14px;background:#1faa55;color:#fff;text-decoration:none;border-radius:999px;padding:14px 30px;font-weight:700;min-height:52px}
+  .btn:hover{background:#178a44}
   footer{color:var(--muted);font-size:.9em;text-align:center;margin-top:26px}
 </style>
 </head>
@@ -46,103 +32,32 @@
   <p class="lede">Leva dois minutinhos. Sem laudo e sem documento — só perguntas do seu dia a dia como mãe atípica. Seu WhatsApp é o canal de retorno, por isso pedimos já aqui.</p>
 </header>
 
-<form id="formTriagem" novalidate>
-  <label for="nome">Seu nome *</label>
-  <input type="text" id="nome" placeholder="Como podemos te chamar?" autocomplete="name">
-
-  <label for="whats">Seu WhatsApp (com DDD) *</label>
-  <input type="tel" id="whats" placeholder="(19) 99999-9999" autocomplete="tel">
-  <span class="hint">É por ele que confirmamos sua entrada ou conversamos, se precisar.</span>
-
-  <label for="crianca">Primeiro nome e idade da sua criança *</label>
-  <input type="text" id="crianca" placeholder="Ex.: Theo, 4 anos">
-
-  <label>Diagnóstico *<span class="hint">Fechado ou ainda em investigação — os dois são bem-vindos aqui.</span></label>
-  <div class="opcoes">
-    <label class="opcao"><input type="radio" name="diag" value="Diagnóstico fechado"><span>Diagnóstico fechado</span></label>
-    <label class="opcao"><input type="radio" name="diag" value="Em investigação"><span>Em investigação (ainda sem diagnóstico fechado)</span></label>
-    <label class="opcao"><input type="radio" name="diag" value="Buscando avaliação"><span>Ainda buscando avaliação</span></label>
+<div class="card">
+  <div class="aviso" id="avisoSetup">
+    <strong>Formulário sendo preparado 💙</strong>
+    Ele já entra aqui, dentro desta página, assim que for conectado. Se preferir, pode responder agora pelo WhatsApp da clínica no botão abaixo.
   </div>
+  <iframe id="gmForm" title="Formulário de entrada da Comunidade para Mães Atípicas" style="display:none"></iframe>
+</div>
 
-  <label for="rotina">Como é a rotina de vocês hoje? *</label>
-  <textarea id="rotina" placeholder="Trabalho/escola, terapias, quem fica com ele/ela... conta um pouquinho do dia a dia"></textarea>
-
-  <label for="terapias">Ele/ela faz alguma terapia? <span class="hint">Qual? Se ainda não faz, escreva “ainda não”.</span></label>
-  <input type="text" id="terapias" placeholder="Ex.: fono 2x/semana · ainda não">
-
-  <label for="busca">O que você busca neste grupo de apoio? *</label>
-  <textarea id="busca" placeholder="Trocar experiências, acolhimento, informações..."></textarea>
-
-  <div class="consent">
-    <input type="checkbox" id="consent">
-    <span>Autorizo a Clínica Maestria a entrar em contato pelo WhatsApp informado sobre minha entrada na comunidade. *</span>
-  </div>
-  <p class="erro-txt" id="erroTxt">Confira os campos marcados e tente de novo.</p>
-
-  <button type="submit" class="btn">Enviar formulário</button>
-</form>
-
-<div id="resultado"></div>
+<div class="fallback">
+  <strong>Prefere responder pelo WhatsApp?</strong><br>
+  <a class="btn" href="https://wa.me/5519996482242?text=Ol%C3%A1!%20Quero%20entrar%20na%20Comunidade%20para%20M%C3%A3es%20At%C3%ADpicas%20(turma%20fundadora).%20Pode%20me%20orientar%20sobre%20o%20formul%C3%A1rio%3F" target="_blank" rel="noopener">Responder pelo WhatsApp</a>
+</div>
 
 <footer>Comunidade para Mães Atípicas · Clínica Maestria · Hortolândia/SP<br>Grupo gratuito de apoio entre mães. Não substitui consulta nem acompanhamento profissional.</footer>
 </div>
 
 <script>
-function val(id){ return document.getElementById(id).value.trim(); }
-function soDigitos(s){ return s.replace(/\D/g, ''); }
-
-document.getElementById('formTriagem').addEventListener('submit', function(e){
-  e.preventDefault();
-  var nome = val('nome'), whats = val('whats'), crianca = val('crianca');
-  var rotina = val('rotina'), terapias = val('terapias'), busca = val('busca');
-  var diagEl = document.querySelector('input[name=diag]:checked');
-  var diag = diagEl ? diagEl.value : '';
-  var consent = document.getElementById('consent').checked;
-  var erro = document.getElementById('erroTxt');
-
-  var idadeOk = /\d/.test(crianca);
-  var foneOk = soDigitos(whats).length >= 10;
-  var completo = nome && foneOk && idadeOk && diag && rotina.length >= 20 && busca.length >= 15 && consent;
-  var fila = !completo;
-
-  if(fila && (!nome || !foneOk || !consent)){
-    erro.textContent = 'Para seguir, precisamos do seu nome, um WhatsApp válido com DDD e a autorização de contato.';
-    erro.style.display = 'block';
-    return;
-  }
-  erro.style.display = 'none';
-
-  var protocolo = 'CM-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-  var resumo = [
-    (fila ? '[FORMULÁRIO COMUNIDADE — PARA AVALIAÇÃO DA EQUIPE]' : '[FORMULÁRIO COMUNIDADE — TRIAGEM OK]'),
-    'Protocolo: ' + protocolo,
-    'Nome: ' + nome,
-    'WhatsApp: ' + whats,
-    'Criança: ' + crianca,
-    'Diagnóstico: ' + (diag || '(não informado)'),
-    'Rotina: ' + rotina,
-    'Terapias: ' + (terapias || '(não informado)'),
-    'Busca no grupo: ' + busca
-  ].join('\n');
-  var link = 'https://wa.me/5519996482242?text=' + encodeURIComponent(resumo);
-
-  var box = document.getElementById('resultado');
-  document.getElementById('formTriagem').style.display = 'none';
-  box.style.display = 'block';
-  if(fila){
-    box.innerHTML = '<h2>Recebemos seu formulário 💙</h2>' +
-      '<p>Ele será avaliado com calma pela nossa equipe, e entraremos em contato no WhatsApp informado assim que a avaliação for concluída.</p>' +
-      '<p class="protocolo">Protocolo ' + protocolo + '</p>' +
-      '<p>Toque no botão abaixo para registrar sua inscrição no nosso WhatsApp:</p>' +
-      '<a class="btn wa" href="' + link + '" target="_blank" rel="noopener">Enviar para a Clínica Maestria</a>';
-  } else {
-    box.innerHTML = '<h2>Tudo certo por aqui 💙</h2>' +
-      '<p>Seu formulário diz tudo o que precisamos. Toque no botão abaixo para concluir sua inscrição no nosso WhatsApp — confirmamos sua entrada na turma fundadora por lá.</p>' +
-      '<p class="protocolo">Protocolo ' + protocolo + '</p>' +
-      '<a class="btn wa" href="' + link + '" target="_blank" rel="noopener">Concluir pelo WhatsApp</a>';
-  }
-  box.scrollIntoView({behavior: 'smooth'});
-});
+// ▼▼▼ PASSO ÚNICO DE ATIVAÇÃO: substitua a linha abaixo pela URL de incorporação do Google Forms
+// (Formulário > Enviar > incorporar <>). A caixa de aviso some sozinha quando a URL for real.
+var FORM_URL = "COLE-AQUI-URL-DE-EMBUTIR-DO-GOOGLE-FORMS";
+if (FORM_URL.indexOf('COLE-AQUI') !== 0) {
+  var f = document.getElementById('gmForm');
+  f.src = FORM_URL;
+  f.style.display = 'block';
+  document.getElementById('avisoSetup').style.display = 'none';
+}
 </script>
 </body>
 </html>
